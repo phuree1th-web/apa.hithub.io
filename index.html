@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>เรทผ่อน | แอปเปิ้ลอาร์ม เพชรบุรี</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffffff;
+    --bg-soft:#faf9f5;
+    --ink:#1c1c1e;
+    --gray:#6e6e73;
+    --gray-light:#8a8a8e;
+    --line:#e3e1d9;
+    --line-soft:#edebe3;
+    --black:#000000;
+    --gold:#c9a961;
+    --gold-soft:#e8d9ad;
+    --gold-deep:#9c7a29;
+    --radius:20px;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  body{
+    background:var(--bg-soft);
+    color:var(--ink);
+    font-family:-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+                "Helvetica Neue", Arial, "Noto Sans Thai", sans-serif;
+    min-height:100vh;
+    display:flex;
+    align-items:flex-start;
+    justify-content:center;
+    padding:40px 16px 70px;
+    -webkit-font-smoothing:antialiased;
+    letter-spacing:-0.01em;
+  }
+
+  .num{ font-feature-settings:'tnum' 1, 'lnum' 1; font-variant-numeric: tabular-nums; }
+
+  .stage{ width:100%; max-width:430px; }
+
+  /* ---------- Logo ---------- */
+  .logo-wrap{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    margin-bottom:22px;
+  }
+  .logo-mark{
+    width:72px; height:72px;
+    border-radius:19px;
+    background:var(--black);
+    border:1px solid var(--gold);
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom:14px;
+    box-shadow:0 10px 24px -10px rgba(0,0,0,0.35);
+    overflow:hidden;
+  }
+  .logo-mark img{ width:100%; height:100%; object-fit:cover; }
+  .logo-mark span{
+    font-weight:700;
+    font-size:24px;
+    letter-spacing:0.5px;
+    background:linear-gradient(180deg, var(--gold-soft), var(--gold) 55%, var(--gold-deep));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .shop-name{ font-size:13.5px; font-weight:600; color:var(--ink); letter-spacing:0.2px; }
+  .shop-sub{ font-size:11.5px; color:var(--gray); margin-top:2px; }
+
+  h1.title{
+    text-align:center;
+    font-size:24px;
+    font-weight:700;
+    line-height:1.35;
+    color:var(--ink);
+    margin-bottom:6px;
+    letter-spacing:-0.02em;
+  }
+
+  .phone-line{ text-align:center; font-size:14px; color:var(--gray); margin-bottom:28px; }
+  .phone-line .num{ color:var(--ink); font-weight:600; }
+
+  /* ---------- Card ---------- */
+  .card{
+    background:var(--bg);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:28px 24px;
+    box-shadow: 0 20px 45px -25px rgba(0,0,0,0.2);
+  }
+
+  .field-label{ font-size:13px; color:var(--gray); margin-bottom:10px; font-weight:500; }
+
+  .price-input-wrap{
+    display:flex;
+    align-items:baseline;
+    gap:6px;
+    border-bottom:2px solid var(--line);
+    padding-bottom:12px;
+    margin-bottom:24px;
+    transition:border-color .2s;
+  }
+  .price-input-wrap:focus-within{ border-color:var(--gold); }
+  .price-input-wrap .prefix{ font-size:20px; color:var(--gold); font-weight:600; }
+  #priceInput{
+    flex:1;
+    background:transparent;
+    border:none;
+    outline:none;
+    color:var(--ink);
+    font-size:32px;
+    font-weight:700;
+    width:100%;
+    letter-spacing:-0.02em;
+  }
+  #priceInput::placeholder{ color:#c7c5ba; font-weight:500; font-size:18px; }
+  .unit{ font-size:14px; color:var(--gray); font-weight:500; }
+
+  /* ---------- Down payment chips ---------- */
+  .dp-header{ display:flex; justify-content:space-between; align-items:baseline; margin-bottom:12px; }
+  .dp-header .field-label{ margin-bottom:0; }
+  .dp-value{ font-size:15px; font-weight:700; color:var(--gold-deep); }
+  .chip-scroll{
+    display:flex; gap:8px; overflow-x:auto; padding-bottom:6px;
+    margin-bottom:30px; scrollbar-width:none;
+  }
+  .chip-scroll::-webkit-scrollbar{ display:none; }
+  .chip{
+    flex:0 0 auto;
+    padding:9px 16px;
+    border-radius:999px;
+    border:1px solid var(--line);
+    background:var(--bg);
+    color:var(--ink);
+    font-size:14px;
+    font-weight:600;
+    cursor:pointer;
+    transition:background .15s, color .15s, border-color .15s;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .chip.active{
+    background:var(--black);
+    border-color:var(--black);
+    color:var(--gold-soft);
+  }
+
+  /* ---------- Button ---------- */
+  .btn-primary{
+    width:100%;
+    border:none;
+    cursor:pointer;
+    border-radius:999px;
+    padding:16px 20px;
+    background:linear-gradient(135deg, var(--gold-soft), var(--gold) 50%, var(--gold-deep));
+    color:#1a1408;
+    font-family:inherit;
+    font-weight:700;
+    font-size:16px;
+    letter-spacing:-0.01em;
+    box-shadow:0 12px 24px -12px rgba(156,122,41,0.5);
+    transition:transform .12s ease, opacity .15s;
+    display:flex; align-items:center; justify-content:center; gap:10px;
+  }
+  .btn-primary:active{ transform:scale(0.98); }
+  .btn-primary:disabled{ opacity:0.5; }
+
+  .btn-secondary{
+    width:100%;
+    border:1px solid var(--line);
+    background:var(--bg);
+    color:var(--ink);
+    border-radius:999px;
+    padding:14px 20px;
+    font-family:inherit;
+    font-weight:600;
+    font-size:15px;
+    cursor:pointer;
+    margin-top:12px;
+    display:flex; align-items:center; justify-content:center; gap:8px;
+  }
+  .btn-secondary:active{ background:var(--bg-soft); }
+
+  /* ---------- Loading ---------- */
+  .loading-wrap{ display:none; flex-direction:column; align-items:center; justify-content:center; padding:40px 0 20px; }
+  .loading-wrap.active{ display:flex; }
+  .ring{ width:38px; height:38px; margin-bottom:14px; }
+  .ring svg{ width:100%; height:100%; transform:rotate(-90deg); }
+  .ring circle{ fill:none; stroke-width:3; }
+  .ring .bg{ stroke:var(--line-soft); }
+  .ring .fg{
+    stroke:var(--gold);
+    stroke-linecap:round;
+    stroke-dasharray:100;
+    stroke-dashoffset:75;
+    animation:spin 0.9s linear infinite;
+    transform-origin:center;
+  }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+  .loading-text{ font-size:13px; color:var(--gray); font-weight:500; }
+
+  /* ---------- Result ---------- */
+  #screen-result{ display:none; }
+
+  .topline{ text-align:center; margin-bottom:22px; }
+  .topline .label{ font-size:12.5px; color:var(--gray); font-weight:500; }
+  .topline .price{ font-size:28px; font-weight:700; margin-top:4px; letter-spacing:-0.02em; }
+
+  .summary-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    padding:14px 0;
+    border-bottom:1px solid var(--line-soft);
+  }
+  .summary-row:last-of-type{ border-bottom:1px solid var(--line); margin-bottom:24px; }
+  .summary-row .lbl{ font-size:14px; color:var(--gray); font-weight:500; }
+  .summary-row .val{ font-size:18px; font-weight:700; color:var(--ink); }
+  .summary-row.highlight .val{ font-size:20px; color:var(--gold-deep); }
+
+  .table-label{ font-size:13px; color:var(--gray); font-weight:600; margin-bottom:12px; }
+
+  table.installments{ width:100%; border-collapse:collapse; margin-bottom:4px; }
+  table.installments th{
+    text-align:left;
+    font-size:11px;
+    color:var(--gray-light);
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:0.3px;
+    padding:0 0 10px;
+    border-bottom:1px solid var(--line);
+  }
+  table.installments th:last-child{ text-align:right; }
+  table.installments td{
+    padding:14px 0;
+    border-bottom:1px solid var(--line-soft);
+    font-size:15.5px;
+    font-weight:500;
+  }
+  table.installments td:last-child{ text-align:right; font-weight:700; color:var(--gold-deep); }
+  table.installments tr:last-child td{ border-bottom:none; }
+
+  .footnote{
+    font-size:11px;
+    color:var(--gray-light);
+    line-height:1.6;
+    margin-top:18px;
+    padding-top:14px;
+    border-top:1px solid var(--line-soft);
+  }
+
+  .actions{ margin-top:22px; }
+  .back-link{ text-align:center; margin-top:18px; font-size:13px; color:var(--gray); cursor:pointer; font-weight:500; }
+  .shop-footer{ text-align:center; margin-top:20px; font-size:11.5px; color:var(--gray-light); }
+
+  @media (max-width:380px){
+    .card{ padding:24px 18px; }
+    h1.title{ font-size:20px; }
+    #priceInput{ font-size:27px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stage">
+
+  <!-- ===================== SCREEN 1 : INPUT ===================== -->
+  <div id="screen-input">
+    <div class="logo-wrap">
+      <div class="logo-mark" id="logoMark"><span>AA</span></div>
+      <div class="shop-name">แอปเปิ้ลอาร์ม เพชรบุรี</div>
+      <div class="shop-sub">Apple Arm Phetchaburi</div>
+    </div>
+    <h1 class="title">เรทผ่อนร้านแอปเปิ้ลอาร์ม เพชรบุรี</h1>
+    <div class="phone-line">โทร <span class="num">096-557-2230</span></div>
+
+    <div class="card">
+      <div class="field-label">ราคาขายสด</div>
+      <div class="price-input-wrap">
+        <span class="prefix">฿</span>
+        <input id="priceInput" type="number" inputmode="numeric" placeholder="ระบุราคาสินค้า" />
+        <span class="unit">บาท</span>
+      </div>
+
+      <div class="dp-header">
+        <div class="field-label">เปอร์เซ็นต์เงินดาวน์</div>
+        <div class="dp-value"><span id="dpValueLabel">25</span>%</div>
+      </div>
+      <div class="chip-scroll" id="dpChips"></div>
+
+      <button class="btn-primary" id="calcBtn" onclick="startCalculate()">คำนวณสินเชื่อ</button>
+
+      <div class="loading-wrap" id="loadingWrap">
+        <div class="ring">
+          <svg viewBox="0 0 40 40">
+            <circle class="bg" cx="20" cy="20" r="17.5"></circle>
+            <circle class="fg" cx="20" cy="20" r="17.5"></circle>
+          </svg>
+        </div>
+        <div class="loading-text">กำลังคำนวณ</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== SCREEN 2 : RESULT ===================== -->
+  <div id="screen-result">
+    <div id="captureArea">
+      <div class="logo-wrap">
+        <div class="logo-mark"><span>AA</span></div>
+      </div>
+      <div class="topline">
+        <div class="label">แอปเปิ้ลอาร์ม เพชรบุรี · 096-557-2230</div>
+      </div>
+
+      <div class="card">
+        <div class="summary-row">
+          <div class="lbl">ราคาขายสด</div>
+          <div class="val num" id="resPrice">฿0</div>
+        </div>
+        <div class="summary-row highlight">
+          <div class="lbl">เงินดาวน์ (<span id="resDpPct">25</span>%)</div>
+          <div class="val num" id="resDown">฿0</div>
+        </div>
+
+        <div class="table-label">ตารางผ่อนชำระ</div>
+        <table class="installments">
+          <thead>
+            <tr><th>งวด</th><th>ยอดผ่อน / เดือน</th></tr>
+          </thead>
+          <tbody id="installmentBody"></tbody>
+        </table>
+        <div class="footnote">ยอดผ่อนคำนวณจากอัตราอ้างอิงของไฟแนนซ์ กรุณายืนยันยอดสุดท้ายกับไฟแนนซ์ก่อนปิดการขาย</div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn-secondary" onclick="resetCalculator()">
+        คำนวณราคาอื่น
+      </button>
+    </div>
+    <div class="shop-footer">แอปเปิ้ลอาร์ม เพชรบุรี · Apple Arm Phetchaburi</div>
+  </div>
+
+</div>
+
+<script>
+  // ---- Rate table: baht owed per 1,000 baht financed, per term ----
+  // Averaged from real finance-company quotes (confirmed, consistent across multiple price points).
+  const RATES = { 3: 510.29, 6: 321.46, 8: 250.24, 10: 207.93, 12: 180.10, 15: 152.08 };
+  const ALL_TERMS = [3, 6, 8, 10, 12, 15];
+
+  let selectedDownPct = 25;
+
+  function roundTo10(n){ return Math.round(n / 10) * 10; }
+  function formatBaht(n){ return '฿' + Math.round(n).toLocaleString('th-TH'); }
+
+  // build down-payment chip selector: 10% to 100%, step 5%
+  function buildChips(){
+    const wrap = document.getElementById('dpChips');
+    wrap.innerHTML = '';
+    for(let p = 10; p <= 100; p += 5){
+      const chip = document.createElement('div');
+      chip.className = 'chip' + (p === selectedDownPct ? ' active' : '');
+      chip.textContent = p + '%';
+      chip.dataset.pct = p;
+      chip.onclick = () => selectDownPct(p);
+      wrap.appendChild(chip);
+    }
+  }
+
+  function selectDownPct(p){
+    selectedDownPct = p;
+    document.getElementById('dpValueLabel').textContent = p;
+    document.querySelectorAll('.chip').forEach(c => {
+      c.classList.toggle('active', parseInt(c.dataset.pct) === p);
+    });
+  }
+
+  function startCalculate(){
+    const priceVal = parseFloat(document.getElementById('priceInput').value);
+    if(!priceVal || priceVal <= 0){
+      document.getElementById('priceInput').focus();
+      return;
+    }
+
+    const btn = document.getElementById('calcBtn');
+    const loading = document.getElementById('loadingWrap');
+    btn.style.display = 'none';
+    loading.classList.add('active');
+
+    setTimeout(() => {
+      renderResult(priceVal);
+      loading.classList.remove('active');
+      btn.style.display = 'flex';
+      document.getElementById('screen-input').style.display = 'none';
+      document.getElementById('screen-result').style.display = 'block';
+      window.scrollTo({top:0, behavior:'smooth'});
+    }, 650);
+  }
+
+  function renderResult(price){
+    const down = price * (selectedDownPct / 100);
+    const finance = price - down; // used internally for installment math only
+
+    document.getElementById('resPrice').textContent = formatBaht(price);
+    document.getElementById('resDpPct').textContent = selectedDownPct;
+    document.getElementById('resDown').textContent = formatBaht(down);
+
+    const tbody = document.getElementById('installmentBody');
+    tbody.innerHTML = '';
+    ALL_TERMS.forEach(term => {
+      const monthly = roundTo10((finance / 1000) * RATES[term]);
+      const row = document.createElement('tr');
+      row.innerHTML = `
+        <td>${term} เดือน</td>
+        <td class="num">${formatBaht(monthly)}</td>
+      `;
+      tbody.appendChild(row);
+    });
+  }
+
+  function resetCalculator(){
+    document.getElementById('screen-result').style.display = 'none';
+    document.getElementById('screen-input').style.display = 'block';
+    document.getElementById('priceInput').value = '';
+    document.getElementById('priceInput').focus();
+  }
+
+  document.getElementById('priceInput').addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ startCalculate(); }
+  });
+
+  buildChips();
+</script>
+
+</body>
+</html>
